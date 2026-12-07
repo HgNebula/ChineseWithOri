@@ -1,5 +1,6 @@
 package com.darlan.chinesewithori.ui
 
+import com.darlan.chinesewithori.datos.esHan
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -137,7 +138,7 @@ private val TonosPortada = listOf(
 /** Tono de una obra: según su lugar en la lista de obras, así obras vecinas nunca repiten color. */
 fun tonoDe(contenido: Contenido, id: String): TonoBanner {
     val i = contenido.obras.indexOfFirst { it.id == id }
-    return TonosPortada[Math.floorMod(if (i >= 0) i else id.hashCode(), TonosPortada.size)]
+    return TonosPortada[(if (i >= 0) i else id.hashCode()).mod(TonosPortada.size)]
 }
 
 /**
@@ -146,7 +147,7 @@ fun tonoDe(contenido: Contenido, id: String): TonoBanner {
  */
 @Composable
 fun Portada(titulo: String, tono: TonoBanner, modifier: Modifier = Modifier, letra: TextUnit = 54.sp, esquina: Dp = 16.dp) {
-    val caracter = titulo.firstOrNull { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN }?.toString() ?: titulo.take(1)
+    val caracter = titulo.firstOrNull { esHan(it.code) }?.toString() ?: titulo.take(1)
     Box(modifier.clip(RoundedCornerShape(esquina)).background(Brush.verticalGradient(0f to tono.base, 1f to tono.base.copy(alpha = 0.78f)))) {
         Canvas(Modifier.fillMaxSize()) {
             val w = size.width; val h = size.height

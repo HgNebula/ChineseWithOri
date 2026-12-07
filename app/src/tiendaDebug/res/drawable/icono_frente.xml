@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ORI + insignia «Play»: frente del ícono de PRUEBA de la edición tienda -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/icono_ori" />
+    <item android:drawable="@drawable/icono_marca" />
+</layer-list>

@@ -1,11 +1,8 @@
 package com.darlan.chinesewithori.datos
 
-import android.content.Context
 import androidx.compose.runtime.mutableIntStateOf
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import java.io.File
-import java.time.LocalDate
 
 /**
  * Repaso espaciado tipo Leitner: cada cosa que se aprende (el significado de una palabra, o escribir un carácter) está en una
@@ -20,16 +17,15 @@ object Clave {
     fun escritura(caracter: String) = "e:$caracter"
 }
 
-class Progreso(ctx: Context) {
-    private val archivo = File(ctx.filesDir, "progreso.json")
+class Progreso(private val archivo: ArchivoTexto) {
     private val json = Json { ignoreUnknownKeys = true }
     private val estados: MutableMap<String, Estado> =
-        runCatching { json.decodeFromString<Map<String, Estado>>(archivo.readText()).toMutableMap() }.getOrElse { mutableMapOf() }
+        runCatching { json.decodeFromString<Map<String, Estado>>(archivo.lee()).toMutableMap() }.getOrElse { mutableMapOf() }
 
     /** Cambia cada vez que se guarda algo, para que la pantalla se vuelva a dibujar. */
     val cambios = mutableIntStateOf(0)
 
-    private fun hoy() = LocalDate.now().toEpochDay()
+    private fun hoy() = Dia.hoy().epoch
 
     fun estado(clave: String): Estado? = estados[clave]
     fun visto(clave: String) = clave in estados
@@ -87,11 +83,11 @@ class Progreso(ctx: Context) {
     // historial por día: "#dia:<día>" guarda cuántas respuestas se dieron (aciertos) y cuántas lecturas se terminaron (caja)
     private fun dia(d: Long) = "#dia:$d"
     /** Lo hecho un día (null = no se estudió). */
-    fun actividad(d: LocalDate): Estado? = estados[dia(d.toEpochDay())]
+    fun actividad(d: Dia): Estado? = estados[dia(d.toEpochDay())]
     /** Lunes a domingo de esta semana. */
-    fun semana(): List<LocalDate> { val lunes = LocalDate.now().with(java.time.DayOfWeek.MONDAY); return (0L..6L).map { lunes.plusDays(it) } }
+    fun semana(): List<Dia> { val lunes = Dia.hoy().lunes(); return (0L..6L).map { lunes.plusDays(it) } }
     /** ¿Se estudió ese día? Usa el historial y, para los días anteriores a él, la racha guardada. */
-    fun estudio(d: LocalDate): Boolean {
+    fun estudio(d: Dia): Boolean {
         if (actividad(d) != null) return true
         val r = estados[RACHA] ?: return false
         val e = d.toEpochDay()
@@ -109,9 +105,19 @@ class Progreso(ctx: Context) {
     /** Días seguidos estudiando (racha). */
     fun racha(): Int = rachaGuardada()
 
+    /** Todo el progreso como JSON (para el respaldo). */
+    fun exporta(): String = json.encodeToString(estados.toMap())
+    /** Reemplaza el progreso por el de un respaldo. Lanza un error si el texto no es un progreso válido. */
+    fun importa(texto: String) {
+        val nuevos = json.decodeFromString<Map<String, Estado>>(texto)
+        estados.clear(); estados.putAll(nuevos)
+        archivo.escribe(json.encodeToString(estados.toMap())); cambios.intValue++
+    }
+    fun borraTodo() { estados.clear(); archivo.borra(); cambios.intValue++ }
+
     private fun guarda() {
         marcaDia()
-        archivo.writeText(json.encodeToString(estados.toMap()))
+        archivo.escribe(json.encodeToString(estados.toMap()))
         cambios.intValue++
     }
 

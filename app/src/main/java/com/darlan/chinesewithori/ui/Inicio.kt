@@ -1,5 +1,6 @@
 package com.darlan.chinesewithori.ui
 
+import com.darlan.chinesewithori.datos.esHan
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -30,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.darlan.chinesewithori.ori.objetivo
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -68,7 +70,7 @@ fun pinyinDe(texto: String, contenido: Contenido): String? {
     var i = 0
     while (i < texto.length) {
         val c = texto[i]
-        if (!Character.isIdeographic(c.code)) { i++; continue }
+        if (!esHan(c.code)) { i++; continue }
         val n = (minOf(largo, texto.length - i) downTo 1).firstOrNull { texto.substring(i, i + it) in dic } ?: return null
         partes += dic.getValue(texto.substring(i, i + n)); i += n
     }
@@ -93,7 +95,12 @@ fun CursoPantalla(
     val pendientesSet = pendientesLista.toSet()
     val lecciones = contenido.curso.lecciones
     val avances = lecciones.associate { it.numero to avance(it, contenido, progreso) }
-    LazyColumn(Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    val lista = androidx.compose.foundation.lazy.rememberLazyListState()
+    val guia = com.darlan.chinesewithori.ori.LocalGuia.current
+    androidx.compose.runtime.LaunchedEffect(guia.objetivoActual) {
+        when (guia.objetivoActual) { "resumen" -> lista.animateScrollToItem(2); "leccion" -> lista.animateScrollToItem(3) }
+    }
+    LazyColumn(Modifier.fillMaxWidth(), state = lista, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item { Encabezado("Mis cursos", volver) }
         item { BannerMuralla(nombreCurso(contenido), "Tu camino en el chino, lección por lección") }
         item {
@@ -131,7 +138,7 @@ private fun Resumen(contenido: Contenido, progreso: Progreso, pendientes: Int, a
     val lecturas = contenido.lecturas.lecturas.filter { it.tipo != "biblioteca" }
     val leidas = lecturas.count { progreso.leida(it.id) }
     val porLeer = lecturas.filter { !progreso.leida(it.id) }.sortedBy { it.nivel }.take(6)
-    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Brush.verticalGradient(listOf(Color(0xFFE9D3A0), Color(0xFFD7B56E))))
+    Box(Modifier.objetivo("resumen").fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Brush.verticalGradient(listOf(Color(0xFFE9D3A0), Color(0xFFD7B56E))))
         .padding(5.dp)) {
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color(0xFFFFFBF4)).padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally) {
@@ -174,7 +181,7 @@ private fun Resumen(contenido: Contenido, progreso: Progreso, pendientes: Int, a
 private fun FilaLeccion(l: Leccion, a: Float, estado: EstadoLeccion, contenido: Contenido, primera: Boolean, ultima: Boolean, abrir: () -> Unit) {
     val pinyin = remember(l.titulo, contenido) { pinyinDe(l.titulo, contenido) }
     val caracteres = caracteresDe(l, contenido).size
-    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
+    Row((if (primera) Modifier.objetivo("leccion") else Modifier).fillMaxWidth().height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.width(60.dp).fillMaxHeight().drawBehind {
             // la línea pasa por detrás de los círculos y se extiende hasta la tarjeta siguiente (el hueco entre filas es de 14 dp)
             val x = size.width / 2; val extra = 14.dp.toPx()

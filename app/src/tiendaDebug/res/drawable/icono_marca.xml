@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Insignia «Play» del ícono de PRUEBA de la edición tienda, para distinguirla de la del club en el teléfono.
+     Solo en tiendaDebug: la versión que se publica en Google Play usa el ícono normal. Dentro del círculo visible (radio 36). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#F2C14E" android:pathData="M73,62a10,10 0 1,0 0.01,0z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M73,63.6a8.4,8.4 0 1,0 0.01,0z" />
+    <path android:fillColor="#1B5E20" android:pathData="M69.6,67.2L78.6,72L69.6,76.8Z" />
+</vector>

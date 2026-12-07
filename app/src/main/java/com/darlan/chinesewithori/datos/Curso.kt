@@ -1,6 +1,5 @@
 package com.darlan.chinesewithori.datos
 
-import android.content.Context
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -28,7 +27,7 @@ data class Palabra(
     val notat: String? = null,
 ) {
     /** Solo los caracteres chinos (sin paréntesis ni «...»), en orden. */
-    val caracteres: List<String> get() = Regex("\\p{IsHan}").findAll(hanzi).map { it.value }.toList()
+    val caracteres: List<String> get() = hanDe(hanzi)
     /** Forma para mostrar y pronunciar: 班(级) → 班级, 从...到... queda igual. */
     val texto: String get() = hanzi.replace("(", "").replace(")", "")
 }
@@ -179,11 +178,11 @@ class Contenido(val curso: Curso, val trazos: Map<String, Trazo>, val lecturas: 
 
     companion object {
         private val json = Json { ignoreUnknownKeys = true }
-        fun carga(ctx: Context): Contenido {
-            val curso = ctx.assets.open("curso.json").bufferedReader().use { json.decodeFromString<Curso>(it.readText()) }
-            val trazos = ctx.assets.open("trazos.json").bufferedReader().use { json.decodeFromString<Map<String, Trazo>>(it.readText()) }
-            val lecturas = runCatching { ctx.assets.open("lecturas.json").bufferedReader().use { json.decodeFromString<Lecturas>(it.readText()) } }.getOrElse { Lecturas() }
-            return Contenido(curso, trazos, lecturas)
-        }
+        /** Arma el contenido con el texto de curso.json, trazos.json y lecturas.json (cada plataforma los lee a su modo). */
+        fun desde(curso: String, trazos: String, lecturas: String?): Contenido = Contenido(
+            json.decodeFromString<Curso>(curso),
+            json.decodeFromString<Map<String, Trazo>>(trazos),
+            lecturas?.let { runCatching { json.decodeFromString<Lecturas>(it) }.getOrNull() } ?: Lecturas(),
+        )
     }
 }

@@ -60,8 +60,12 @@ import com.darlan.chinesewithori.practica.Ejercicio
 import com.darlan.chinesewithori.practica.TipoElige
 import com.darlan.chinesewithori.voz.Voz
 
-/** Resultado de un ejercicio: si salió bien y qué mostrar como respuesta correcta. */
-private data class Resultado(val bien: Boolean, val respuesta: String)
+/**
+ * Resultado de un ejercicio: si salió bien y qué mostrar como respuesta correcta.
+ * [casi]: en la escritura de memoria, el carácter quedó escrito pero con varios trazos fallados (o con ayuda): no es un error
+ * (se muestra en dorado, no en rojo con una X), aunque cuenta como "a repasar" y vuelve al final de la sesión.
+ */
+private data class Resultado(val bien: Boolean, val respuesta: String, val casi: String? = null)
 
 private val FormaFicha = RoundedCornerShape(16.dp)
 
@@ -78,9 +82,9 @@ fun SesionPantalla(titulo: String, ejercicios: List<Ejercicio>, contenido: Conte
     if (idx >= cola.size) { Final(titulo, "Aciertos: $bien · Errores: $mal", salir); return }
     val e = cola[idx]
 
-    fun responde(ok: Boolean, respuesta: String) {
+    fun responde(ok: Boolean, respuesta: String, casi: String? = null) {
         if (resultado != null) return
-        resultado = Resultado(ok, respuesta)
+        resultado = Resultado(ok, respuesta, casi)
         if (ok) bien++ else {
             mal++
             // lo fallado vuelve al final una vez, como en Duolingo
@@ -123,7 +127,10 @@ fun SesionPantalla(titulo: String, ejercicios: List<Ejercicio>, contenido: Conte
                     }
                     is Ejercicio.Escribe -> Escribe(e, idx, contenido, voz) { fallosPorCaracter ->
                         fallosPorCaracter.forEach { (c, f) -> progreso.responde(Clave.escritura(c), f <= 1) }
-                        responde(fallosPorCaracter.values.all { it <= 1 }, e.caracteres.joinToString(""))
+                        val ok = fallosPorCaracter.values.all { it <= 1 }
+                        val n = fallosPorCaracter.values.sum()
+                        responde(ok, e.caracteres.joinToString(""),
+                            casi = if (ok) null else "Lo escribiste, con $n ${if (n == 1) "fallo" else "fallos"} de trazo. Lo repasas otra vez al final.")
                     }
                 }
             }
@@ -132,15 +139,17 @@ fun SesionPantalla(titulo: String, ejercicios: List<Ejercicio>, contenido: Conte
         val r = resultado
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp)) {
             if (r != null) {
-                val color = if (r.bien) Verde else Alerta
-                Column(Modifier.fillMaxWidth().clip(FormaFicha).background(if (r.bien) VerdeClaro else RojoClaro)
+                val casi = r.casi
+                val color = if (r.bien) Verde else if (casi != null) Oro else Alerta
+                Column(Modifier.fillMaxWidth().clip(FormaFicha).background(if (r.bien) VerdeClaro else if (casi != null) OroClaro else RojoClaro)
                     .border(1.5.dp, color.copy(alpha = 0.6f), FormaFicha).padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     val frase = (e as? Ejercicio.Ordena)?.frase ?: (e as? Ejercicio.Completa)?.frase
                     if (frase != null) {
                         Text(frase.texto, fontSize = 24.sp, color = Tinta, textAlign = TextAlign.Center)
                         Text(frase.tokens.flatMap { it.p }.joinToString(" "), color = Oro, textAlign = TextAlign.Center)
                     } else Text("${e.palabra.texto} · ${e.palabra.pinyin} · ${e.palabra.es}", color = Tinta, textAlign = TextAlign.Center)
-                    Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (casi != null) Text(casi, Modifier.padding(top = 4.dp), color = Tinta, fontSize = 15.sp, textAlign = TextAlign.Center)
+                    else Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(if (r.bien) Icons.Filled.Check else Icons.Filled.Close, contentDescription = null, Modifier.size(20.dp), tint = color)
                         Text(if (r.bien) " ¡Correcto!" else " Respuesta correcta: ${r.respuesta}", color = color, fontWeight = FontWeight.Bold,
                             fontSize = 17.sp, textAlign = TextAlign.Center)

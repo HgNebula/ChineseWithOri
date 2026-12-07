@@ -143,10 +143,10 @@ fun SelectorEscritura(modifier: Modifier = Modifier) {
                 uncheckedTrackColor = Vino, uncheckedBorderColor = Vino, checkedBorderColor = Vino))
         Spacer(Modifier.width(10.dp))
         Text("简体 Simplificado", Modifier.clickable { e.cambia(false) }, color = if (!e.tradicional) Tinta else Oro,
-            fontWeight = if (!e.tradicional) FontWeight.SemiBold else FontWeight.Normal, fontSize = 15.sp)
-        Text("  |  ", color = TextoSuave)
+            fontWeight = if (!e.tradicional) FontWeight.SemiBold else FontWeight.Normal, fontSize = 14.sp, maxLines = 1, softWrap = false)
+        Text(" | ", color = TextoSuave, softWrap = false)
         Text("繁體 Tradicional", Modifier.clickable { e.cambia(true) }, color = if (e.tradicional) Tinta else Oro,
-            fontWeight = if (e.tradicional) FontWeight.SemiBold else FontWeight.Normal, fontSize = 15.sp)
+            fontWeight = if (e.tradicional) FontWeight.SemiBold else FontWeight.Normal, fontSize = 14.sp, maxLines = 1, softWrap = false)
     }
 }
 

@@ -65,7 +65,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalView
+import com.darlan.chinesewithori.plataforma.PantallaEncendida
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -155,9 +155,7 @@ fun LectorPantalla(
     val paginaDe = remember(lectura) { paginas.flatMapIndexed { n, pg -> pg.flatten().map { it to n } }.toMap() }
 
     DisposableEffect(lectura.id) { onDispose { voz.calla() } }
-    val vista = LocalView.current
-    val encendida = prefs.pantallaEncendida.valor
-    DisposableEffect(encendida) { vista.keepScreenOn = encendida; onDispose { vista.keepScreenOn = false } }
+    PantallaEncendida(prefs.pantallaEncendida.valor)
 
     fun leeDesde(i: Int) {
         if (i >= lectura.frases.size) { sonando = null; return }

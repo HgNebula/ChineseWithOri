@@ -15,6 +15,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.platform.testTag
 import androidx.test.core.app.ApplicationProvider
 import com.darlan.chinesewithori.datos.Contenido
+import com.darlan.chinesewithori.datos.carga
 import com.darlan.chinesewithori.datos.Progreso
 import com.darlan.chinesewithori.escritura.LienzoCaracter
 import com.darlan.chinesewithori.escritura.Modo
@@ -83,7 +84,7 @@ class CapturasTest {
     /** Dibuja con el «dedo» los primeros trazos de 跑 siguiendo sus líneas medias, y uno mal (al revés). */
     @Test fun escrituraTrazando() {
         val contenido = Contenido.carga(ctx)
-        val c = contenido.trazos.keys.firstOrNull { it == "跑" } ?: contenido.trazos.keys.first()
+        val c = contenido.trazos.keys.firstOrNull { it == "跑" } ?: contenido.trazos.entries.first { it.value.m.size >= 4 }.key
         val t = contenido.trazos.getValue(c)
         pinta { LienzoCaracter(t, Modo.Guiado, Modifier.testTag("lienzo")) }
         fun traza(m: List<List<Int>>, alReves: Boolean = false) {
@@ -119,7 +120,7 @@ class CapturasTest {
         val contenido = Contenido.carga(ctx); val progreso = Progreso(ctx)
         val l = contenido.curso.lecciones.last()
         val g = Generador(contenido, progreso, conVoz = true, r = Random(3))
-        val e = g.elige(l.palabras.first { it.hanzi == "游泳" }, com.darlan.chinesewithori.practica.TipoElige.Pinyin, l.palabras)
+        val e = g.elige(l.palabras.firstOrNull { it.hanzi == "游泳" } ?: l.palabras.first(), com.darlan.chinesewithori.practica.TipoElige.Pinyin, l.palabras)
         pinta { SesionPantalla("Lección ${l.numero}", listOf(e), contenido, progreso, Voz(ctx)) {} }
         guarda("6-tonos")
     }
@@ -238,5 +239,48 @@ class CapturasTest {
         pinta { com.darlan.chinesewithori.ui.LectorPantalla(l, contenido, Progreso(ctx), Voz(ctx), a, {}, {}, {}) }
         guarda("21-lector-oscuro")
         a.lector.oscuro.pon(false); a.lector.gramatica.pon(false); a.ponLetra(1f)
+    }
+
+    // ---------- ORI: bienvenida, recorrido guiado y ajustes ----------
+
+    @Test fun bienvenida() {
+        pinta { com.darlan.chinesewithori.ui.BienvenidaPantalla(com.darlan.chinesewithori.datos.Ajustes(ctx), null) {} }
+        regla.mainClock.advanceTimeBy(6000)
+        guarda("22-bienvenida")
+    }
+
+    /** El recorrido de ORI sobre el inicio: un paso con lo resaltado (la semana) y otro abajo (el curso). */
+    @Test fun recorridoOri() {
+        val contenido = Contenido.carga(ctx); val progreso = Progreso(ctx)
+        val guia = com.darlan.chinesewithori.ori.Guia()
+        pinta {
+            androidx.compose.runtime.CompositionLocalProvider(com.darlan.chinesewithori.ori.LocalGuia provides guia) {
+                Box(Modifier.fillMaxSize()) {
+                    MisCursosPantalla(contenido, progreso, Voz(ctx), {}, {}, nombre = "Darlan", metaDiaria = 20)
+                    com.darlan.chinesewithori.ori.CapaGuia(guia, "Darlan", null)
+                }
+            }
+        }
+        val pasos = recorrido {}
+        regla.runOnUiThread { guia.empieza(pasos, desde = 3) }
+        regla.mainClock.advanceTimeBy(8000)
+        guarda("23-recorrido-semana")
+        regla.runOnUiThread { guia.empieza(pasos, desde = 8) }
+        regla.mainClock.advanceTimeBy(8000)
+        guarda("24-recorrido-ajustes")
+        regla.runOnUiThread { guia.empieza(pasos, desde = 0) }
+        regla.mainClock.advanceTimeBy(8000)
+        guarda("25-recorrido-hola")
+    }
+
+    @Test fun ajustes() {
+        val a = com.darlan.chinesewithori.datos.Ajustes(ctx); a.ponNombre("Darlan")
+        pinta { com.darlan.chinesewithori.ui.AjustesPantalla(a, Progreso(ctx), Voz(ctx), {}, {}, {}, {}) }
+        guarda("26-ajustes")
+    }
+
+    @Test fun acerca() {
+        pinta { com.darlan.chinesewithori.ui.AcercaPantalla {} }
+        guarda("27-acerca")
     }
 }

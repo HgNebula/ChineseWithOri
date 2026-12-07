@@ -1,0 +1,1 @@
+{ "private": true, "type": "module", "devDependencies": { "fontkit": "^2.0.4", "subset-font": "^2.4.0" } }

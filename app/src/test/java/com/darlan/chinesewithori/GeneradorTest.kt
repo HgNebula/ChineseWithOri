@@ -1,5 +1,6 @@
 package com.darlan.chinesewithori
 
+import com.darlan.chinesewithori.datos.carga
 import androidx.test.core.app.ApplicationProvider
 import com.darlan.chinesewithori.datos.Clave
 import com.darlan.chinesewithori.datos.Contenido

@@ -23,6 +23,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.Settings
+import com.darlan.chinesewithori.ori.LocalGuia
+import com.darlan.chinesewithori.ori.objetivo
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,12 +34,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
+import com.darlan.chinesewithori.ori.Dibujo
+import com.darlan.chinesewithori.ori.pintor
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.darlan.chinesewithori.R
 import com.darlan.chinesewithori.datos.Contenido
 import com.darlan.chinesewithori.datos.Progreso
 import com.darlan.chinesewithori.voz.Voz
@@ -51,27 +54,32 @@ fun nombreCurso(contenido: Contenido) = contenido.curso.libro.ifBlank { "Mi curs
 @Composable
 fun CaraOri(tamano: androidx.compose.ui.unit.Dp) {
     Box(Modifier.size(tamano).clip(CircleShape).background(Color(0xFFB71C1C)).border(2.dp, Oro, CircleShape), contentAlignment = Alignment.Center) {
-        Image(painterResource(R.drawable.icono_ori), contentDescription = "ORI", Modifier.requiredSize(tamano * 2.27f).offset(y = tamano * -0.135f))
+        Image(pintor(Dibujo.IconoOri), contentDescription = "ORI", Modifier.requiredSize(tamano * 2.27f).offset(y = tamano * -0.135f))
     }
 }
 
-/** ORI (la mascota) en un círculo, con la racha de días al lado. */
+/** La racha de días, Ajustes y ORI en un círculo (tocarlo abre las preguntas). */
 @Composable
-private fun OriConRacha(racha: Int) {
+private fun OriConRacha(racha: Int, abrirAjustes: () -> Unit, preguntarOri: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(Icons.Filled.LocalFireDepartment, contentDescription = "Racha de días", Modifier.size(24.dp), tint = Color(0xFFD9822B))
-        Text("$racha", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Tinta)
-        Spacer(Modifier.width(10.dp))
-        Box(Modifier.size(52.dp).clip(CircleShape).background(Color(0xFFB71C1C)).border(2.dp, Oro, CircleShape), contentAlignment = Alignment.Center) {
-            Image(painterResource(R.drawable.icono_ori), contentDescription = "ORI", Modifier.requiredSize(118.dp).offset(y = (-7).dp))
+        Row(Modifier.objetivo("racha").padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.LocalFireDepartment, contentDescription = "Racha de días", Modifier.size(24.dp), tint = Color(0xFFD9822B))
+            Text("$racha", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Tinta)
+        }
+        androidx.compose.material3.IconButton(onClick = abrirAjustes, Modifier.objetivo("ajustes")) {
+            Icon(Icons.Filled.Settings, contentDescription = "Ajustes", Modifier.size(26.dp), tint = Vino)
+        }
+        Box(Modifier.objetivo("ori").size(52.dp).clip(CircleShape).background(Color(0xFFB71C1C)).border(2.dp, Oro, CircleShape)
+            .clickable(onClickLabel = "Preguntarle a ORI", onClick = preguntarOri), contentAlignment = Alignment.Center) {
+            Image(pintor(Dibujo.IconoOri), contentDescription = "ORI: pregúntale", Modifier.requiredSize(118.dp).offset(y = (-7).dp))
         }
     }
 }
 
 /** Tarjeta de curso: banner arriba y resumen abajo. Se toca entera para entrar. */
 @Composable
-private fun TarjetaCurso(titulo: String, subtitulo: String, tono: TonoBanner, detalle: String, avance: Float?, aviso: String?, abrir: () -> Unit) {
-    TarjetaBlanca(alTocar = abrir) {
+private fun TarjetaCurso(titulo: String, subtitulo: String, tono: TonoBanner, detalle: String, avance: Float?, aviso: String?, modifier: Modifier = Modifier, abrir: () -> Unit) {
+    TarjetaBlanca(modifier, alTocar = abrir) {
         BannerMuralla(titulo, subtitulo, tono = tono, alto = 130.dp)
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             if (avance != null) {
@@ -124,11 +132,19 @@ private fun Almena(hecho: Boolean, futuro: Boolean, hoy: Boolean, modifier: Modi
  * contadores (lecturas, palabras y caracteres).
  */
 @Composable
-private fun TarjetaSemana(progreso: Progreso, meta: Int, cambiaMeta: (Int) -> Unit) {
-    val hoy = java.time.LocalDate.now()
+private fun TarjetaSemana(progreso: Progreso, meta: Int, cambiaMeta: (Int) -> Unit, metaDiaria: Int = 0) {
+    val hoy = com.darlan.chinesewithori.datos.Dia.hoy()
     val leidas = progreso.leidasSemana()
-    TarjetaBlanca {
+    TarjetaBlanca(Modifier.objetivo("semana")) {
         Column(Modifier.padding(16.dp)) {
+            if (metaDiaria > 0) {
+                val hechos = progreso.hechosHoy()
+                Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (hechos >= metaDiaria) "Meta de hoy cumplida" else "Hoy: $hechos de $metaDiaria ejercicios", Modifier.width(170.dp),
+                        fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = if (hechos >= metaDiaria) Verde else Tinta)
+                    BarraAvance(hechos / metaDiaria.toFloat(), Modifier.weight(1f), color = if (hechos >= metaDiaria) Verde else Oro, conTexto = false)
+                }
+            }
             Text("Tu semana", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Tinta, fontFamily = Playfair)
             Text("Cada día que estudias se enciende un farol en tu tramo de muralla.", fontSize = 13.sp, color = TextoSuave)
             // un tramo de muralla de siete almenas (lunes a domingo); los días estudiados llevan el farol encendido
@@ -174,25 +190,39 @@ private fun TarjetaSemana(progreso: Progreso, meta: Int, cambiaMeta: (Int) -> Un
 fun MisCursosPantalla(
     contenido: Contenido, progreso: Progreso, voz: Voz, abrirCurso: () -> Unit, abrirBiblioteca: () -> Unit,
     metaSemanal: Int = 3, cambiaMeta: (Int) -> Unit = {},
+    nombre: String = "", metaDiaria: Int = 0, abrirAjustes: () -> Unit = {}, preguntarOri: () -> Unit = {},
 ) {
     progreso.cambios.intValue
     val lecciones = contenido.curso.lecciones
     val delCurso = contenido.lecturas.lecturas.filter { it.tipo != "biblioteca" }
     val todas = contenido.lecturas.lecturas
     val pendientes = contenido.pendientes(progreso).size
-    LazyColumn(Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+    val sinVoz = voz.lista.value == false
+    // el recorrido de ORI desplaza la lista hasta la parte que va a señalar
+    val lista = androidx.compose.foundation.lazy.rememberLazyListState()
+    val guia = LocalGuia.current
+    androidx.compose.runtime.LaunchedEffect(guia.objetivoActual) {
+        when (guia.objetivoActual) {
+            "racha", "ajustes", "ori", "escritura" -> lista.animateScrollToItem(0)
+            "semana" -> lista.animateScrollToItem(1)
+            "curso" -> lista.animateScrollToItem(if (sinVoz) 3 else 2)
+            "lecturas" -> lista.animateScrollToItem(if (sinVoz) 4 else 3)
+        }
+    }
+    LazyColumn(Modifier.fillMaxWidth(), state = lista, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("ChineseWithOri", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Vino, fontFamily = Playfair)
-                    Text("Mis cursos", fontSize = 16.sp, color = TextoSuave)
+                    Text("ChineseWithOri", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = Vino, fontFamily = Playfair, maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                    Text(if (nombre.isBlank()) "Mis cursos" else "Hola, $nombre", fontSize = 16.sp, color = TextoSuave, maxLines = 1)
                 }
-                OriConRacha(progreso.racha())
+                OriConRacha(progreso.racha(), abrirAjustes, preguntarOri)
             }
-            SelectorEscritura(Modifier.fillMaxWidth().padding(top = 10.dp))
+            SelectorEscritura(Modifier.fillMaxWidth().padding(top = 10.dp).objetivo("escritura"))
         }
-        item { TarjetaSemana(progreso, metaSemanal, cambiaMeta) }
-        if (voz.lista.value == false) item {
+        item { TarjetaSemana(progreso, metaSemanal, cambiaMeta, metaDiaria) }
+        if (sinVoz) item {
             TarjetaBlanca {
                 Text("No hay voz en chino en este teléfono. Para escuchar la pronunciación: Ajustes > Sistema > Idioma > Texto a voz > " +
                     "Motor preferido de Google > instalar «Chino (China continental)». Es gratis y funciona sin internet.",
@@ -207,6 +237,7 @@ fun MisCursosPantalla(
                 detalle = "${lecciones.size} lecciones · ${lecciones.sumOf { it.palabras.size }} palabras · ${delCurso.size} lecturas",
                 avance = avanceCurso(contenido, progreso),
                 aviso = if (pendientes > 0) "$pendientes cosas por repasar hoy" else null,
+                modifier = Modifier.objetivo("curso"),
                 abrir = abrirCurso,
             )
         }
@@ -219,7 +250,7 @@ fun MisCursosPantalla(
                 tono = TonoBiblioteca,
                 detalle = "${obras.count { it.seccion == "novela" }} novelas · ${obras.count { it.seccion == "articulo" }} artículos · " +
                     "${obras.count { it.seccion == "curso" }} cursos · $leidas de ${todas.size} leídas",
-                avance = null, aviso = null, abrir = abrirBiblioteca,
+                avance = null, aviso = null, modifier = Modifier.objetivo("lecturas"), abrir = abrirBiblioteca,
             )
         }
     }

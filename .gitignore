@@ -6,3 +6,14 @@ local.properties
 .kotlin/
 # contenido privado de los libros: nunca al repo
 contenido/
+
+# llave de subida a Google Play: nunca al repo
+firma.properties
+*.jks
+*.keystore
+
+# versión web (web/): lo que genera Gradle/npm
+web/build/
+web/.gradle/
+web/.kotlin/
+web/herramientas/node_modules/
