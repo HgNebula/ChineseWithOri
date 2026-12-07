@@ -1,0 +1,109 @@
+{
+ "_leeme": "Contenido PÚBLICO de ejemplo de ChineseWithOri, escrito a mano para la app (nada sale de libros con derechos de autor). Se convierte con libros-chino/herramientas/contenido.mjs --ejemplo. lecciones: palabras = [hanzi, pinyin, tipo, español, inglés]. glosario = palabras de las lecturas que no están en las lecciones. frases: h = chino, p = pinyin sílaba por sílaba (sin puntuación), es = español, q/qp = quién habla, par = empieza párrafo.",
+ "libro": "Chino con ORI",
+ "lecciones": [
+  {"numero": 1, "titulo": "认识你很高兴", "tituloEs": "Mucho gusto", "palabras": [
+   ["你", "nǐ", "代", "tú", "you"], ["你们", "nǐmen", "代", "ustedes", "you (plural)"], ["我", "wǒ", "代", "yo", "I, me"], ["我们", "wǒmen", "代", "nosotros", "we, us"],
+   ["他", "tā", "代", "él", "he"], ["她", "tā", "代", "ella", "she"], ["好", "hǎo", "形", "bien, bueno", "good"], ["你好", "nǐ hǎo", "", "hola", "hello"],
+   ["是", "shì", "动", "ser", "to be"], ["叫", "jiào", "动", "llamarse", "to be called"], ["什么", "shénme", "代", "qué", "what"], ["名字", "míngzi", "名", "nombre", "name"],
+   ["老师", "lǎoshī", "名", "profesor, profesora", "teacher"], ["学生", "xuésheng", "名", "estudiante", "student"], ["中国", "Zhōngguó", "名", "China", "China"], ["人", "rén", "名", "persona", "person"],
+   ["吗", "ma", "助", "(partícula de pregunta)", "question particle"], ["不", "bù", "副", "no", "not"], ["也", "yě", "副", "también", "also"], ["很", "hěn", "副", "muy", "very"],
+   ["认识", "rènshi", "动", "conocer (a alguien)", "to know (someone)"], ["高兴", "gāoxìng", "形", "contento", "happy"], ["再见", "zàijiàn", "动", "adiós, hasta luego", "goodbye"]
+  ]},
+  {"numero": 2, "titulo": "我的家", "tituloEs": "Mi familia", "palabras": [
+   ["家", "jiā", "名", "casa, familia", "home, family"], ["有", "yǒu", "动", "tener, haber", "to have"], ["没有", "méiyǒu", "动", "no tener, no haber", "not have"], ["的", "de", "助", "(partícula de posesión)", "possessive particle"],
+   ["爸爸", "bàba", "名", "papá", "dad"], ["妈妈", "māma", "名", "mamá", "mom"], ["哥哥", "gēge", "名", "hermano mayor", "older brother"], ["妹妹", "mèimei", "名", "hermana menor", "younger sister"],
+   ["他们", "tāmen", "代", "ellos", "they"], ["和", "hé", "连", "y", "and"], ["都", "dōu", "副", "todos", "all"], ["喜欢", "xǐhuan", "动", "gustar", "to like"],
+   ["一", "yī", "数", "uno", "one"], ["二", "èr", "数", "dos", "two"], ["三", "sān", "数", "tres", "three"], ["四", "sì", "数", "cuatro", "four"], ["五", "wǔ", "数", "cinco", "five"], ["十", "shí", "数", "diez", "ten"],
+   ["个", "gè", "量", "(clasificador general)", "measure word"], ["口", "kǒu", "量", "(clasificador de miembros de la familia)", "measure word for family members"], ["几", "jǐ", "代", "cuántos (pocos)", "how many"],
+   ["狗", "gǒu", "名", "perro", "dog"], ["猫", "māo", "名", "gato", "cat"], ["大", "dà", "形", "grande", "big"], ["小", "xiǎo", "形", "pequeño", "small"]
+  ]},
+  {"numero": 3, "titulo": "我饿了", "tituloEs": "Tengo hambre", "palabras": [
+   ["吃", "chī", "动", "comer", "to eat"], ["吃饭", "chīfàn", "动", "comer (una comida)", "to have a meal"], ["喝", "hē", "动", "beber, tomar", "to drink"], ["茶", "chá", "名", "té", "tea"],
+   ["水", "shuǐ", "名", "agua", "water"], ["咖啡", "kāfēi", "名", "café", "coffee"], ["米饭", "mǐfàn", "名", "arroz (cocido)", "cooked rice"], ["面条", "miàntiáo", "名", "fideos", "noodles"],
+   ["饿", "è", "形", "con hambre", "hungry"], ["想", "xiǎng", "能愿", "querer (hacer algo)", "to want to"], ["要", "yào", "动", "querer, pedir", "to want"], ["好吃", "hǎochī", "形", "rico (de comer)", "tasty"],
+   ["多", "duō", "形", "mucho", "many"], ["多少", "duōshao", "代", "cuánto", "how much"], ["钱", "qián", "名", "dinero", "money"], ["块", "kuài", "量", "yuan (en la calle)", "yuan (colloquial)"],
+   ["今天", "jīntiān", "名", "hoy", "today"], ["去", "qù", "动", "ir", "to go"], ["在", "zài", "介", "en, estar en", "at, in"], ["朋友", "péngyou", "名", "amigo", "friend"],
+   ["一起", "yìqǐ", "副", "juntos", "together"], ["吧", "ba", "助", "(sugerencia: «vamos…»)", "suggestion particle"], ["太", "tài", "副", "demasiado, muy", "too"], ["了", "le", "助", "(cambio o acción terminada)", "aspect particle"]
+  ]}
+ ],
+ "glosario": [
+  ["小明", "Xiǎo Míng", "Xiao Ming (nombre)", "Xiao Ming (name)"], ["欧里", "Ōulǐ", "ORI (nombre)", "ORI (name)"], ["李", "Lǐ", "Li (apellido)", "Li (surname)"],
+  ["这里", "zhèlǐ", "aquí", "here"], ["咖啡馆", "kāfēiguǎn", "cafetería", "café"], ["星期天", "xīngqītiān", "domingo", "Sunday"], ["公园", "gōngyuán", "parque", "park"],
+  ["里", "lǐ", "dentro de", "inside"], ["看", "kàn", "mirar", "to look"], ["说话", "shuōhuà", "hablar", "to talk"], ["可是", "kěshì", "pero", "but"],
+  ["它", "tā", "él, ella (animal o cosa)", "it"], ["它们", "tāmen", "ellos (animales o cosas)", "they (things)"], ["熊猫", "xióngmāo", "panda", "panda"], ["可爱", "kě'ài", "lindo, adorable", "cute"],
+  ["黑白", "hēibái", "blanco y negro", "black and white"], ["每天", "měitiān", "cada día", "every day"], ["竹子", "zhúzi", "bambú", "bamboo"], ["睡觉", "shuìjiào", "dormir", "to sleep"],
+  ["绿茶", "lǜchá", "té verde", "green tea"], ["红茶", "hóngchá", "té negro", "black tea"], ["好喝", "hǎohē", "rico (de beber)", "tasty (drink)"], ["天气", "tiānqì", "tiempo (clima)", "weather"], ["冷", "lěng", "frío", "cold"],
+  ["热", "rè", "caliente", "hot"], ["时候", "shíhou", "momento, cuando", "time, when"], ["茶馆", "cháguǎn", "casa de té", "teahouse"]
+ ],
+ "lecturas": [
+  {"id": "libro-1", "tipo": "libro", "leccion": 1, "titulo": "认识你很高兴", "tituloEs": "Mucho gusto", "descripcion": "Xiao Ming conoce a ORI y a la profesora Li.", "frases": [
+   {"q": "小明", "qp": "Xiǎo Míng", "h": "你好！我叫小明。你叫什么名字？", "p": "nǐ hǎo wǒ jiào Xiǎo Míng nǐ jiào shén me míng zi", "es": "¡Hola! Me llamo Xiao Ming. ¿Cómo te llamas?"},
+   {"q": "欧里", "qp": "Ōulǐ", "h": "你好！我叫欧里。我是中国人。你是学生吗？", "p": "nǐ hǎo wǒ jiào Ōu lǐ wǒ shì Zhōng guó rén nǐ shì xué sheng ma", "es": "¡Hola! Me llamo ORI. Soy chino. ¿Eres estudiante?"},
+   {"q": "小明", "qp": "Xiǎo Míng", "h": "是，我是学生。她是李老师。", "p": "shì wǒ shì xué sheng tā shì Lǐ lǎo shī", "es": "Sí, soy estudiante. Ella es la profesora Li."},
+   {"q": "欧里", "qp": "Ōulǐ", "h": "李老师好！认识你们很高兴。", "p": "Lǐ lǎo shī hǎo rèn shi nǐ men hěn gāo xìng", "es": "¡Buenos días, profesora Li! Mucho gusto en conocerlos."},
+   {"q": "李老师", "qp": "Lǐ lǎoshī", "h": "你好，欧里！我也很高兴。再见！", "p": "nǐ hǎo Ōu lǐ wǒ yě hěn gāo xìng zài jiàn", "es": "¡Hola, ORI! Yo también estoy muy contenta. ¡Hasta luego!"}
+  ]},
+  {"id": "libro-2", "tipo": "libro", "leccion": 2, "titulo": "我的家", "tituloEs": "Mi familia", "descripcion": "Xiao Ming presenta a su familia.", "frases": [
+   {"h": "我家有五口人。", "p": "wǒ jiā yǒu wǔ kǒu rén", "es": "En mi familia somos cinco."},
+   {"h": "爸爸、妈妈、哥哥、妹妹和我。", "p": "bà ba mā ma gē ge mèi mei hé wǒ", "es": "Papá, mamá, mi hermano mayor, mi hermana menor y yo."},
+   {"h": "我哥哥是老师。", "p": "wǒ gē ge shì lǎo shī", "es": "Mi hermano mayor es profesor."},
+   {"h": "我妹妹很小，她是学生。", "p": "wǒ mèi mei hěn xiǎo tā shì xué sheng", "es": "Mi hermana es pequeña; es estudiante."},
+   {"par": true, "h": "我们都喜欢猫。", "p": "wǒ men dōu xǐ huan māo", "es": "A todos nos gustan los gatos."},
+   {"h": "你家有几口人？", "p": "nǐ jiā yǒu jǐ kǒu rén", "es": "¿Cuántos son en tu familia?"}
+  ]},
+  {"id": "libro-3", "tipo": "libro", "leccion": 3, "titulo": "我饿了", "tituloEs": "Tengo hambre", "descripcion": "ORI y Xiao Ming salen a comer fideos.", "frases": [
+   {"q": "欧里", "qp": "Ōulǐ", "h": "小明，你饿吗？我们一起去吃饭吧！", "p": "Xiǎo Míng nǐ è ma wǒ men yì qǐ qù chī fàn ba", "es": "Xiao Ming, ¿tienes hambre? ¡Vamos a comer juntos!"},
+   {"q": "小明", "qp": "Xiǎo Míng", "h": "好！我很饿。", "p": "hǎo wǒ hěn è", "es": "¡Sí! Tengo mucha hambre."},
+   {"q": "欧里", "qp": "Ōulǐ", "h": "你想吃什么？", "p": "nǐ xiǎng chī shén me", "es": "¿Qué quieres comer?"},
+   {"q": "小明", "qp": "Xiǎo Míng", "h": "我想吃面条，也想喝茶。", "p": "wǒ xiǎng chī miàn tiáo yě xiǎng hē chá", "es": "Quiero comer fideos y también tomar té."},
+   {"q": "欧里", "qp": "Ōulǐ", "h": "我要米饭和水。", "p": "wǒ yào mǐ fàn hé shuǐ", "es": "Yo quiero arroz y agua."},
+   {"q": "小明", "qp": "Xiǎo Míng", "h": "这里的面条太好吃了！", "p": "zhè lǐ de miàn tiáo tài hǎo chī le", "es": "¡Los fideos de aquí están buenísimos!"},
+   {"q": "欧里", "qp": "Ōulǐ", "h": "多少钱？", "p": "duō shao qián", "es": "¿Cuánto es?"},
+   {"q": "服务员", "qp": "fúwùyuán", "h": "三十五块。", "p": "sān shí wǔ kuài", "es": "Son treinta y cinco yuanes."}
+  ]},
+  {"id": "historia-cafe", "tipo": "historia", "titulo": "在咖啡馆", "tituloEs": "En la cafetería", "descripcion": "Un día soleado, ORI y Xiao Ming hablan de amistad.", "frases": [
+   {"h": "今天天气很好。", "p": "jīn tiān tiān qì hěn hǎo", "es": "Hoy hace muy buen tiempo."},
+   {"h": "欧里和小明去咖啡馆。", "p": "Ōu lǐ hé Xiǎo Míng qù kā fēi guǎn", "es": "ORI y Xiao Ming van a la cafetería."},
+   {"h": "小明喜欢喝咖啡，欧里喜欢喝茶。", "p": "Xiǎo Míng xǐ huan hē kā fēi Ōu lǐ xǐ huan hē chá", "es": "A Xiao Ming le gusta el café; a ORI, el té."},
+   {"q": "小明", "qp": "Xiǎo Míng", "h": "欧里，你有几个朋友？", "p": "Ōu lǐ nǐ yǒu jǐ gè péng you", "es": "ORI, ¿cuántos amigos tienes?"},
+   {"q": "欧里", "qp": "Ōulǐ", "h": "我有很多朋友！你也是我的好朋友。", "p": "wǒ yǒu hěn duō péng you nǐ yě shì wǒ de hǎo péng you", "es": "¡Tengo muchos amigos! Tú también eres mi buen amigo."},
+   {"h": "小明很高兴。", "p": "Xiǎo Míng hěn gāo xìng", "es": "Xiao Ming se pone muy contento."}
+  ]},
+  {"id": "historia-gongyuan", "tipo": "historia", "titulo": "在公园", "tituloEs": "En el parque", "descripcion": "El domingo, ORI conoce a un perrito muy callado.", "frases": [
+   {"h": "星期天，欧里去公园。", "p": "xīng qī tiān Ōu lǐ qù gōng yuán", "es": "El domingo, ORI va al parque."},
+   {"h": "公园里有很多人，也有很多狗。", "p": "gōng yuán lǐ yǒu hěn duō rén yě yǒu hěn duō gǒu", "es": "En el parque hay mucha gente y también muchos perros."},
+   {"h": "欧里看狗，狗也看欧里。", "p": "Ōu lǐ kàn gǒu gǒu yě kàn Ōu lǐ", "es": "ORI mira a un perro, y el perro también mira a ORI."},
+   {"q": "欧里", "qp": "Ōulǐ", "h": "你好，小狗！你叫什么名字？", "p": "nǐ hǎo xiǎo gǒu nǐ jiào shén me míng zi", "es": "¡Hola, perrito! ¿Cómo te llamas?"},
+   {"par": true, "h": "小狗不说话。", "p": "xiǎo gǒu bù shuō huà", "es": "El perrito no habla."},
+   {"h": "可是它很高兴。", "p": "kě shì tā hěn gāo xìng", "es": "Pero está muy contento."},
+   {"h": "欧里也很高兴。再见，小狗！", "p": "Ōu lǐ yě hěn gāo xìng zài jiàn xiǎo gǒu", "es": "ORI también está contento. ¡Adiós, perrito!"}
+  ]},
+  {"id": "articulo-xiongmao", "tipo": "articulo", "titulo": "熊猫", "tituloEs": "El panda", "descripcion": "Qué come, cómo es y por qué en China lo quieren tanto.", "frases": [
+   {"h": "熊猫很可爱。", "p": "xióng māo hěn kě ài", "es": "Los pandas son muy lindos."},
+   {"h": "熊猫是黑白的。", "p": "xióng māo shì hēi bái de", "es": "Los pandas son blancos y negros."},
+   {"h": "它们每天都吃竹子。", "p": "tā men měi tiān dōu chī zhú zi", "es": "Todos los días comen bambú."},
+   {"h": "熊猫也很喜欢睡觉。", "p": "xióng māo yě hěn xǐ huan shuì jiào", "es": "A los pandas también les gusta mucho dormir."},
+   {"par": true, "h": "在中国，很多人喜欢熊猫。", "p": "zài Zhōng guó hěn duō rén xǐ huan xióng māo", "es": "En China, a mucha gente le encantan los pandas."},
+   {"h": "你喜欢熊猫吗？", "p": "nǐ xǐ huan xióng māo ma", "es": "¿A ti te gustan los pandas?"}
+  ]},
+  {"id": "articulo-cha", "tipo": "articulo", "titulo": "喝茶", "tituloEs": "Tomar té", "descripcion": "El té en el día a día de China: verde, «rojo» y en las casas de té.", "frases": [
+   {"h": "中国人很喜欢喝茶。", "p": "Zhōng guó rén hěn xǐ huan hē chá", "es": "A los chinos les gusta mucho tomar té."},
+   {"h": "绿茶、红茶……都很好喝。", "p": "lǜ chá hóng chá dōu hěn hǎo hē", "es": "El té verde, el té negro (en chino, «té rojo»)…: todos son ricos."},
+   {"h": "天气冷的时候，喝热茶很好。", "p": "tiān qì lěng de shí hou hē rè chá hěn hǎo", "es": "Cuando hace frío, un té caliente viene muy bien."},
+   {"par": true, "h": "茶馆里有很多人。", "p": "chá guǎn lǐ yǒu hěn duō rén", "es": "En las casas de té hay mucha gente."},
+   {"h": "他们一起喝茶，一起说话。", "p": "tā men yì qǐ hē chá yì qǐ shuō huà", "es": "Toman té juntos y conversan."},
+   {"h": "你喜欢喝什么茶？", "p": "nǐ xǐ huan hē shén me chá", "es": "¿Qué té te gusta a ti?"}
+  ]}
+ ],
+ "obras": [
+  {"id": "curso-ori", "seccion": "curso", "titulo": "课文", "tituloEs": "Chino con ORI: diálogos de las lecciones", "descripcion": "Un diálogo por lección, con el vocabulario que acabas de aprender.", "capitulos": ["libro-1", "libro-2", "libro-3"],
+   "notas": "Al conocer a alguien en China no se suele saludar con besos: basta un 你好 con una sonrisa, o un apretón de manos en el trabajo."},
+  {"id": "curso-frases", "seccion": "curso", "titulo": "例句", "tituloEs": "Frases reales", "descripcion": "Frases escritas por personas reales en tatoeba.org que ya puedes leer con lo que has visto en cada lección.", "capitulos": ["tatoeba-1", "tatoeba-2", "tatoeba-3"],
+   "notas": "Tatoeba es un proyecto colaborativo de frases traducidas a muchos idiomas (licencia CC BY 2.0 FR)."},
+  {"id": "novela-ori", "seccion": "novela", "titulo": "欧里在北京", "tituloEs": "ORI en Pekín", "descripcion": "ORI, un chico de Pekín, y su amigo Xiao Ming recorren la ciudad: cafeterías, parques y perros que no hablan.", "capitulos": ["historia-cafe", "historia-gongyuan"],
+   "notas": "En las ciudades chinas cada vez hay más cafeterías, pero el té sigue siendo la bebida de todos los días. Pedir 一杯热水 (un vaso de agua caliente) también es muy normal."},
+  {"id": "articulo-cosas", "seccion": "articulo", "titulo": "小小的中国", "tituloEs": "Pequeñas cosas de China", "coleccion": "Pequeñas cosas de China", "descripcion": "Textos cortos sobre cosas muy chinas: animales, comidas y costumbres.", "capitulos": ["articulo-xiongmao", "articulo-cha"],
+   "notas": "Los pandas gigantes viven sobre todo en las montañas de Sichuan, en el centro de China. En chino 熊猫 significa, letra por letra, «oso gato»."}
+ ]
+}
